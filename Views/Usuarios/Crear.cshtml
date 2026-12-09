@@ -1,0 +1,41 @@
+﻿@model Bibliotecaweb.Models.Usuario
+
+@{
+    ViewData["Title"] = "Registrar usuario";
+}
+
+<h1>Registrar nuevo usuario</h1>
+
+<form asp-action="Crear" method="post">
+
+    <div class="mb-3">
+        <label>Identificación</label>
+        <input asp-for="Id" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Apellidos</label>
+        <input asp-for="Apellidos" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Teléfono</label>
+        <input asp-for="Telefono" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Activo" class="form-check-input" />
+        <label class="form-check-label">Usuario activo</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Registrar usuario
+    </button>
+
+</form>
+

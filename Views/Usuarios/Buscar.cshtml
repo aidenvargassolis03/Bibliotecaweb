@@ -1,0 +1,73 @@
+﻿@model IEnumerable<Bibliotecaweb.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Buscar usuarios";
+}
+
+<h1>Buscar usuarios</h1>
+
+<h2>Buscar por identificación</h2>
+
+<form asp-action="BuscarPorId" method="get">
+    <div class="mb-3">
+        <label>Identificación</label>
+        <input type="text" name="id" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Buscar por ID
+    </button>
+</form>
+
+<hr />
+
+<h2>Buscar por nombre</h2>
+
+<form asp-action="BuscarPorNombre" method="get">
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="nombre" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Buscar por nombre
+    </button>
+</form>
+
+<hr />
+
+<h2>Resultados</h2>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Identificación</th>
+                <th>Nombre</th>
+                <th>Apellidos</th>
+                <th>Teléfono</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var usuario in Model)
+            {
+                <tr>
+                    <td>@usuario.Id</td>
+                    <td>@usuario.Nombre</td>
+                    <td>@usuario.Apellidos</td>
+                    <td>@usuario.Telefono</td>
+                    <td>
+                        @(usuario.Activo ? "Activo" : "Inactivo")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No se encontraron usuarios.</p>
+}
+
